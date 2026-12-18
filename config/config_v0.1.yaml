@@ -1,0 +1,80 @@
+project:
+  name: synthetic_aso_tag_v01
+  random_seed: 20260908
+references:
+  gencode_release: 50
+  genome_assembly: GRCh38.p14
+  mature: data/ref/gencode_mature_all.fa
+  premrna: data/ref/gencode_premrna_gene_spans.fa
+  system: data/input/synthetic_system_transcripts.fa
+contexts:
+  reporter: null
+  editor: data/input/editor_gfa_transcript.fa
+aso_design:
+  core_lengths_to_test:
+  - 20
+  - 22
+  preferred_core_length: 20
+  gap_length_if_known: null
+  chemistry: unspecified
+candidate_generation:
+  initial_candidates_per_length: 200000
+  max_candidates_per_length: 2000000
+  batch_size: 200000
+  random_seed: 20260908
+core_qc:
+  min_gc_hard: 0.3
+  max_gc_hard: 0.7
+  max_homopolymer: 3
+  max_dinucleotide_repeats: 3
+  max_trinucleotide_repeats: 2
+offtarget:
+  hardfail_max_edit_distance: 2
+  strict_mode_max_edit_distance: 3
+  min_near_full_alignment_coverage_delta_nt: 1
+  report_edit_distance_up_to: 4
+  ambiguity_policy: literal_mismatch_unknown_bases_not_certified
+shortlist:
+  target: 200
+  minimum: 50
+flanks:
+  left_length: 7
+  right_length: 7
+  flank_pairs_per_core: 200
+accessibility:
+  upstream_context_nt: 120
+  downstream_context_nt: 120
+  temperature_C: 37
+  parameter_grid:
+  - W: 80
+    L: 40
+  - W: 120
+    L: 80
+  - W: 160
+    L: 120
+  epsilon: 1.0e-12
+  median_weight: 0.7
+  worst_weight: 0.3
+lead_selection:
+  n_primary: 3
+  n_backup: 3
+  min_pairwise_core_hamming_distance: 5
+software:
+  bowtie: environment/bowtie-1.3.1/bowtie
+  bowtie_build: environment/bowtie-1.3.1/bowtie-build
+  exhaustive_scanner: environment/exhaustive_endpoints
+  viennarna_version: 2.7.2
+run_profile: construct_agnostic
+profile_policy:
+  pilot_shortlist_20nt: 200
+  max_gapped_cores_per_batch_22nt: 500
+  human_screen_weights:
+  - 0.7
+  - 0.2
+  - 0.1
+  deferred_modules:
+  - synthetic_system_offtargets
+  - external_junction_PAS
+  - ORCA_context_accessibility
+  - reporter_validation
+  - full_context_ranking

@@ -1,0 +1,11 @@
+environment/
+outputs/
+data/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.pyc
+tests/fixtures/*
+!tests/fixtures/*.fa
+!tests/fixtures/*.yaml
+.env
